@@ -5,13 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How many balloons would it take to lift YOU?</title>
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/story.js"></script>
 </head>
 <body>
 <main>
+  <button type="button" id="storyBack" hidden aria-label="Previous part">← Back</button>
+
   <div id="intro">
     <h1>How many balloons would it take to lift YOU?</h1>
     <p>Do you like balloons?</p>
+    <canvas id="helloBalloons" width="650" height="200" role="img" aria-label="Three balloons"></canvas>
+    <div id="likeChoices">
+      <button class="choice" data-like="yes">I love them!</button>
+      <button class="choice" data-like="no">Not really</button>
+    </div>
   </div>
+
+  <section id="fear" hidden>
+    <p id="fearIntro"></p>
+    <p id="fearQuestion"></p>
+    <canvas id="fearDrawing" width="650" height="260" role="img" aria-label="A stick figure imagining being carried by balloons"></canvas>
+    <div id="fearChoices">
+      <button class="choice" data-fear="yes">Yes, actually.</button>
+      <button class="choice" data-fear="no">Never thought about it.</button>
+    </div>
+    <div id="invitation" hidden>
+      <p id="fearReply"></p>
+    </div>
+  </section>
 </main>
 </body>
 </html>

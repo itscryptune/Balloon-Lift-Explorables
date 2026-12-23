@@ -78,3 +78,48 @@ export function drawHello() {
   balloons.forEach(b => wavyString(context, b.knotX, b.knotY, 325, 194, b.color));
   balloons.forEach(b => balloon(context, b));
 }
+
+function line(context, x1, y1, x2, y2, color, width = 1.2) {
+  context.beginPath();
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.moveTo(x1, y1);
+  context.lineTo(x2, y2);
+  context.stroke();
+}
+
+function string(context, x, y, endX, endY, color) {
+  context.beginPath();
+  context.strokeStyle = color;
+  context.lineWidth = 1.3;
+  context.moveTo(x, y);
+  context.quadraticCurveTo((x + endX) / 2 + 4, (y + endY) / 2, endX, endY);
+  context.stroke();
+}
+
+export function drawRider(id, count, height = 0) {
+  const element = document.getElementById(id);
+  const context = canvas(id);
+  const ground = element.height - 8;
+  const personHeight = 112;
+  const personX = element.width / 2;
+  const top = ground - personHeight - height;
+  const person = art["person-sad"];
+  const personWidth = personHeight * person.naturalWidth / person.naturalHeight;
+  const handX = personX + personWidth / 2 - 1;
+  const handY = top + personHeight * 0.27;
+  const width = 26;
+  const balloonHeight = width * 186 / 123;
+  const points = [];
+
+  for (let i = 0; i < count; i++) {
+    const x = handX - 14 + (i - (count - 1) / 2) * (width + 5);
+    const y = Math.max(balloonHeight / 2 + 4, handY - 27 - balloonHeight / 2);
+    points.push(balloonPoint(x, y, width, i % 4 === 1 ? red : blue));
+  }
+
+  line(context, personX - 75, ground, personX + 75, ground, "#aaa");
+  points.forEach(b => string(context, b.knotX, b.knotY, handX, handY, b.color));
+  points.forEach(b => balloon(context, b));
+  context.drawImage(person, personX - personWidth / 2, top, personWidth, personHeight);
+}
