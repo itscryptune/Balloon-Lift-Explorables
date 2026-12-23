@@ -152,7 +152,24 @@
     <div id="sizeAnswer" hidden>
       <p>Did you expect that? Doubling the diameter doubles the radius of the balloon. Since the volume of a sphere is 4πr³/3, its volume becomes 2³ = 8 times as large!</p>
       <p>It displaces eight times as much air. For a larger balloon made with the same mass of rubber per unit area, the rubber mass scales with surface area: four times as much. So the usable lift is not exactly eight times as much.</p>
+      <p>Let's take our new bunch of balloons and try changing what's inside them.</p>
     </div>
+    <button class="next" id="sizeNext" data-next="seller" disabled>What if the seller changed the gas?</button>
+  </section>
+
+  <section id="seller" hidden>
+    <h2>The balloon seller tricked you!</h2>
+    <p>What if the balloon seller filled your balloons with a different gas?</p>
+    <p>Same <strong id="sellerCount"></strong> balloons, each <strong id="sellerSize"></strong> cm across. Same you.</p>
+    <div id="gasChoices">
+      <button class="choice" data-gas="helium">Helium</button>
+      <button class="choice" data-gas="hydrogen">Hydrogen</button>
+      <button class="choice" data-gas="co2">Carbon dioxide</button>
+    </div>
+    <canvas id="sellerDrawing" width="650" height="360" role="img" aria-label="The same virtual balloon cluster containing the chosen gas"></canvas>
+    <p id="sellerResult" class="result" aria-live="polite"></p>
+    <p id="sellerFeedback" class="note"></p>
+    <p id="sellerHint" class="small">Try all three gases.</p>
   </section>
 </main>
 </body>

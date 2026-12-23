@@ -46,6 +46,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #d91c68; outline-
 .choice:hover, .next:hover { background: #f3f3f3; }
 .choice[aria-pressed="true"] { color: #246fb3; border: 2px solid #246fb3; padding: 8px 16px; }
 .next { border-color: #333; font-weight: bold; margin-top: 16px; }
+.next:disabled { color: #777; border-color: #ccc; cursor: default; }
 .small { font-size: 15px; color: #646464; line-height: 1.5; }
 .note { font-size: 20px; }
 .blue { color: #2871b3; font-weight: bold; }

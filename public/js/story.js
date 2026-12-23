@@ -29,7 +29,7 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear", "why", "one", "more", "size"];
+const scenes = ["intro", "fear", "why", "one", "more", "size", "seller"];
 let currentScene = "intro";
 const onEnter = {};
 
@@ -235,6 +235,7 @@ function updateSize() {
     : difference < 0 ? "That's " + fmt(-difference) + " more than before." : "Same size, same number.");
   if (diameter === 56) doubled = true;
   $("sizeAnswer").hidden = !doubled;
+  $("sizeNext").disabled = !doubled;
   $("doubleSize").disabled = diameter === 56;
 }
 
@@ -250,6 +251,43 @@ $("diameterUp").onclick = () => setDiameter(diameter + 7);
 $("diameterDown").onclick = () => setDiameter(diameter - 7);
 $("diameter").onchange = () => setDiameter(readNumber("diameter", diameter));
 $("doubleSize").onclick = () => setDiameter(56);
+
+let gas = "helium";
+const sellerTried = new Set();
+onEnter.seller = updateSeller;
+
+function updateSeller() {
+  const n = needed(mass, diameter);
+  put("sellerCount", fmt(n));
+  put("sellerSize", diameter);
+  const rises = canRise(n, mass, diameter, gas);
+  put("sellerResult", rises
+    ? gas === "hydrogen" ? "You're floating... but there's a catch!" : "Up you go!"
+    : "You're back on the ground.");
+  const explanation = {
+    helium: "Helium is lighter than the surrounding air. These balloons have "
+      + fmt(netLift(diameter, gas), 2) + " g of spare lift each.",
+    hydrogen: "Hydrogen is even lighter than helium, so this bunch still lifts you. But it's highly flammable! If it mixes with air and ignites, it can cause a fire or explosion. Definitely not a gas for party balloons.",
+    co2: "Carbon dioxide is denser than surrounding air. Even the gas alone weighs more than the air it replaces."
+  };
+  put("sellerFeedback", explanation[gas]);
+  select("gasChoices", "gas", gas);
+  sellerTried.add(gas);
+  put("sellerHint", sellerTried.size === 3
+    ? "Note to self: beware of suspicious balloon sellers."
+    : sellerTried.size + " of 3 gases tried.");
+  moveRider("sellerDrawing", n, rises, {
+    heavy: gas === "co2",
+    diameter,
+    personX: 286,
+    liftHeight: gas === "hydrogen" ? 72 : 45
+  });
+}
+
+listenChoices("gasChoices", "gas", value => {
+  gas = value;
+  updateSeller();
+});
 
 
 const openingButtons = $("likeChoices").querySelectorAll("button");

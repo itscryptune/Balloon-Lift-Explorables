@@ -27,3 +27,11 @@ test("doubling diameter multiplies volume by eight and skin mass by four", () =>
   assert.equal(rubberMass(56) / rubberMass(28), 4);
   assert.equal(needed(55, 56), 660);
 });
+
+
+test("hydrogen lifts more, carbon dioxide cannot lift a person", () => {
+  assert.ok(liftKg(56, "hydrogen") > liftKg(56, "helium"));
+  assert.ok(liftKg(56, "co2") < 0);
+  assert.equal(canRise(660, 55, 56, "hydrogen"), true);
+  assert.equal(canRise(660, 55, 56, "co2"), false);
+});

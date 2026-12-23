@@ -1,6 +1,8 @@
 const density = {
   air: 1.205,
-  helium: 0.167
+  helium: 0.167,
+  hydrogen: 0.0838,
+  co2: 1.842
 };
 
 const gravity = 9.80665;

@@ -21,15 +21,15 @@ function canvas(id) {
   return context;
 }
 
-function balloonPoint(x, y, width, color) {
+function balloonPoint(x, y, width, color, flipped = false) {
   const height = width * 186 / 123;
   // The knot is near the bottom, a little to the right of the centre.
   const dx = (84 / 123 - 0.5) * width;
   const dy = (184 / 186 - 0.5) * height;
   return {
-    x, y, width, height, color,
-    knotX: x + dx,
-    knotY: y + dy
+    x, y, width, height, color, flipped,
+    knotX: x + (flipped ? -dx : dx),
+    knotY: y + (flipped ? -dy : dy)
   };
 }
 
@@ -37,6 +37,7 @@ function balloon(context, point) {
   const name = point.color === red ? "balloon-red" : "balloon-blue";
   context.save();
   context.translate(point.x, point.y);
+  if (point.flipped) context.rotate(Math.PI);
   context.drawImage(art[name], -point.width / 2, -point.height / 2,
     point.width, point.height);
   context.restore();
@@ -97,12 +98,12 @@ function string(context, x, y, endX, endY, color) {
   context.stroke();
 }
 
-export function drawRider(id, count, height = 0) {
+export function drawRider(id, count, height = 0, options = {}) {
+  const { heavy = false, diameter = 28, personX = 325 } = options;
   const element = document.getElementById(id);
   const context = canvas(id);
   const ground = element.height - 8;
   const personHeight = element.height < 300 ? 112 : 124;
-  const personX = element.width / 2;
   const top = ground - personHeight - height;
   const happy = height <= 5;
   const person = art[happy ? "person-happy" : "person-sad"];
@@ -112,10 +113,10 @@ export function drawRider(id, count, height = 0) {
 
   // Drawing thousands of individual balloons would hide the stick figure.
   const symbols = count <= 7 ? count :
-    Math.min(21, Math.round(7 + 4 * Math.log10(count / 7 + 1)));
+    Math.min(heavy ? 14 : 21, Math.round(7 + 4 * Math.log10(count / 7 + 1)));
   const columns = Math.min(7, symbols);
   const rows = Math.ceil(symbols / columns);
-  const width = count === 1 ? 48 : 26;
+  const width = count === 1 ? 48 : Math.max(22, Math.min(34, 26 * (diameter / 28) ** 0.35));
   const balloonHeight = width * 186 / 123;
   const gapX = width + 5;
   const gapY = balloonHeight * 0.8;
@@ -125,10 +126,12 @@ export function drawRider(id, count, height = 0) {
     const row = Math.floor(i / columns);
     const column = i % columns;
     const rowCount = Math.min(columns, symbols - row * columns);
-    const centre = handX - 14;
+    const centre = heavy ? 488 : handX - 14;
     const x = centre + (column - (rowCount - 1) / 2) * gapX + (row % 2 ? 3 : 0);
-    const y = Math.max(balloonHeight / 2 + 4, handY - 27 - balloonHeight / 2 - (rows - 1 - row) * gapY);
-    points.push(balloonPoint(x, y, width, i % 4 === 1 ? red : blue));
+    const y = heavy
+      ? ground - balloonHeight / 2 - 8 - (rows - 1 - row) * balloonHeight * 0.85
+      : Math.max(balloonHeight / 2 + 4, handY - 27 - balloonHeight / 2 - (rows - 1 - row) * gapY);
+    points.push(balloonPoint(x, y, width, i % 4 === 1 ? red : blue, heavy));
   }
 
   line(context, personX - 75, ground, personX + 75, ground, "#aaa");
@@ -175,15 +178,15 @@ export function drawWhy(progress) {
 
 const animations = new Map();
 
-export function moveRider(id, count, rises) {
+export function moveRider(id, count, rises, options = {}) {
   const previous = animations.get(id);
   if (previous?.frame) cancelAnimationFrame(previous.frame);
   const start = previous?.height ?? 0;
-  const target = rises ? 45 : 0;
+  const target = rises ? (options.liftHeight ?? 45) : 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || start === target) {
     animations.set(id, { height: target });
-    drawRider(id, count, target);
+    drawRider(id, count, target, options);
     return;
   }
 
@@ -191,7 +194,7 @@ export function moveRider(id, count, rises) {
   function frame(now) {
     const progress = Math.min(1, (now - begin) / 700);
     const height = start + (target - start) * (1 - (1 - progress) ** 3);
-    drawRider(id, count, height);
+    drawRider(id, count, height, options);
     animations.set(id, {
       height,
       frame: progress < 1 ? requestAnimationFrame(frame) : null
