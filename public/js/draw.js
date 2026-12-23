@@ -101,20 +101,33 @@ export function drawRider(id, count, height = 0) {
   const element = document.getElementById(id);
   const context = canvas(id);
   const ground = element.height - 8;
-  const personHeight = 112;
+  const personHeight = element.height < 300 ? 112 : 124;
   const personX = element.width / 2;
   const top = ground - personHeight - height;
-  const person = art[height <= 5 ? "person-happy" : "person-sad"];
+  const happy = height <= 5;
+  const person = art[happy ? "person-happy" : "person-sad"];
   const personWidth = personHeight * person.naturalWidth / person.naturalHeight;
   const handX = personX + personWidth / 2 - 1;
   const handY = top + personHeight * 0.27;
+
+  // Drawing thousands of individual balloons would hide the stick figure.
+  const symbols = count <= 7 ? count :
+    Math.min(21, Math.round(7 + 4 * Math.log10(count / 7 + 1)));
+  const columns = Math.min(7, symbols);
+  const rows = Math.ceil(symbols / columns);
   const width = count === 1 ? 48 : 26;
   const balloonHeight = width * 186 / 123;
+  const gapX = width + 5;
+  const gapY = balloonHeight * 0.8;
   const points = [];
 
-  for (let i = 0; i < count; i++) {
-    const x = handX - 14 + (i - (count - 1) / 2) * (width + 5);
-    const y = Math.max(balloonHeight / 2 + 4, handY - 27 - balloonHeight / 2);
+  for (let i = 0; i < symbols; i++) {
+    const row = Math.floor(i / columns);
+    const column = i % columns;
+    const rowCount = Math.min(columns, symbols - row * columns);
+    const centre = handX - 14;
+    const x = centre + (column - (rowCount - 1) / 2) * gapX + (row % 2 ? 3 : 0);
+    const y = Math.max(balloonHeight / 2 + 4, handY - 27 - balloonHeight / 2 - (rows - 1 - row) * gapY);
     points.push(balloonPoint(x, y, width, i % 4 === 1 ? red : blue));
   }
 
@@ -158,4 +171,31 @@ export function drawWhy(progress) {
   document.getElementById("whyDrawing").setAttribute("aria-label",
     progress === 0 ? "Two balloons at the same height: blue contains air, red contains helium."
       : "The blue air balloon falls and the red helium balloon rises.");
+}
+
+const animations = new Map();
+
+export function moveRider(id, count, rises) {
+  const previous = animations.get(id);
+  if (previous?.frame) cancelAnimationFrame(previous.frame);
+  const start = previous?.height ?? 0;
+  const target = rises ? 45 : 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || start === target) {
+    animations.set(id, { height: target });
+    drawRider(id, count, target);
+    return;
+  }
+
+  const begin = performance.now();
+  function frame(now) {
+    const progress = Math.min(1, (now - begin) / 700);
+    const height = start + (target - start) * (1 - (1 - progress) ** 3);
+    drawRider(id, count, height);
+    animations.set(id, {
+      height,
+      frame: progress < 1 ? requestAnimationFrame(frame) : null
+    });
+  }
+  animations.set(id, { height: start, frame: requestAnimationFrame(frame) });
 }

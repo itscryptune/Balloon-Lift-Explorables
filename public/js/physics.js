@@ -32,3 +32,11 @@ export function liftKg(gas = "helium") {
 export function netLift(gas = "helium") {
   return liftKg(gas) * 1000;
 }
+
+export function needed(mass) {
+  return Math.floor(mass / liftKg()) + 1;
+}
+
+export function canRise(count, mass) {
+  return count * liftKg() > mass;
+}

@@ -1,5 +1,5 @@
-import { loadArtwork, drawHello, drawRider, drawWhy } from "./draw.js";
-import { gasMass, rubberMass, buoyancy, netLift } from "./physics.js";
+import { loadArtwork, drawHello, drawRider, drawWhy, moveRider } from "./draw.js";
+import { gasMass, rubberMass, buoyancy, netLift, liftKg, needed, canRise } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const put = (id, value) => $(id).textContent = value;
@@ -29,7 +29,7 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear", "why", "one"];
+const scenes = ["intro", "fear", "why", "one", "more"];
 let currentScene = "intro";
 const onEnter = {};
 
@@ -175,6 +175,46 @@ $("singleTest").onclick = () => {
   put("oneLift", fmt(netLift(), 2));
   $("singleAnswer").hidden = false;
 };
+
+let count = 1;
+
+onEnter.more = () => {
+  put("moreMass", mass + " kg");
+  put("targetText", mass);
+  setCount(count);
+};
+
+function countStep(value) {
+  if (value < 10) return 1;
+  if (value < 100) return 10;
+  if (value < 1000) return 100;
+  return 500;
+}
+
+function setCount(value) {
+  count = clamp(Math.round(value), 1, 25000);
+  $("count").value = count;
+  $("countSlider").value = count;
+  $("countUp").disabled = count >= 25000;
+  $("countDown").disabled = count <= 1;
+  const available = count * liftKg();
+  const rises = canRise(count, mass);
+  put("liftText", fmt(available, 3));
+  $("liftBar").style.width = Math.min(100, available / mass * 100) + "%";
+  put("moreFeedback", rises ? "Look, you're floating!" : "Still on the ground!");
+  moveRider("manyDrawing", count, rises);
+  $("moreAnswer").hidden = !rises;
+  if (rises) put("firstAnswer", fmt(needed(mass)));
+}
+
+$("toMore").onclick = () => {
+  setMass(readNumber("mass", mass));
+  show("more");
+};
+$("countUp").onclick = () => setCount(count + countStep(count));
+$("countDown").onclick = () => setCount(count - countStep(Math.max(1, count - 1)));
+$("count").onchange = () => setCount(readNumber("count", 1));
+$("countSlider").oninput = () => setCount(Number($("countSlider").value));
 
 
 const openingButtons = $("likeChoices").querySelectorAll("button");

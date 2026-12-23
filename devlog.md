@@ -14,3 +14,5 @@
 > I added the prediction experiment. Both balloons start at the same height, air one falls and helium one rises. Added the two force arrows so it is easier to see why.
 
 > I added the weight input and the single balloon experiment. Added the smiling stick figure and checked the lower and upper limits and that typing a weight and using the arrows both work.
+
+> I connected the number input, slider and buttons to the same count. Added the minimum-count calculation, and made the stick figure react to the result. Also grouped the balloons in the drawing and checked both sides of the lift threshold.

@@ -82,6 +82,51 @@
       <p>Look at the arrows. The longer arrow shows the stronger force.</p>
       <p>The red balloon is lighter than the air it displaces, so it goes up. The blue balloon is heavier than the air it displaces, so it falls.</p>
       <p>That extra upward lift is what we can use to carry something.</p>
+      <button class="next" id="whyNext" data-next="one">Could one helium balloon lift you?</button>
+    </div>
+  </section>
+
+  <section id="one" hidden>
+    <h2>Could one balloon lift you?</h2>
+
+    <p>
+      How much do you weigh?
+      <span class="stepper">
+        <button type="button" id="massUp" aria-label="Increase virtual mass"><span class="up"></span></button>
+        <input id="mass" class="number" type="number" min="1" max="150" step="1" value="60" aria-label="Virtual mass in kilograms">
+        <button type="button" id="massDown" aria-label="Decrease virtual mass"><span class="down"></span></button>
+      </span> kg.
+    </p>
+    <canvas id="singleDrawing" width="650" height="280" role="img" aria-label="A stick figure holding one helium balloon"></canvas>
+    <button class="choice" id="singleTest">Will one balloon lift me?</button>
+    <div id="singleAnswer" hidden>
+      <p class="result">Nope. Still on the ground.</p>
+      <p>One ordinary 28 cm helium balloon can lift about <span class="blue" id="oneLift"></span> grams of extra mass.</p>
+      <p>Looks like we'll need a few more than one.</p>
+      <button class="next" id="toMore">What about more balloons?</button>
+    </div>
+  </section>
+
+  <section id="more" hidden>
+    <h2>Let's add some more balloons.</h2>
+    <p>Your weight is still <strong id="moreMass">60 kg</strong>.</p>
+    <p>You're holding
+      <span class="stepper">
+        <button type="button" id="countUp" aria-label="Add balloons"><span class="up"></span></button>
+        <input id="count" type="number" class="number wide" min="1" max="25000" step="1" value="1" aria-label="Number of balloons">
+        <button type="button" id="countDown" aria-label="Remove balloons"><span class="down"></span></button>
+      </span>
+      balloons.
+    </p>
+    <input id="countSlider" type="range" min="1" max="25000" step="1" value="1" aria-label="Number of balloons">
+    <p class="small">Use the arrows, drag the slider, or type a number.</p>
+    <canvas id="manyDrawing" width="650" height="360" role="img" aria-label="The virtual rider holding a group of balloons"></canvas>
+    <div class="meter" aria-hidden="true"><span id="liftBar"></span></div>
+    <p class="note"><span class="blue" id="liftText"></span> kg of spare lift / <strong id="targetText"></strong> kg</p>
+    <p id="moreFeedback" class="result" aria-live="polite">Still on the ground!</p>
+    <div id="moreAnswer" hidden>
+      <p>That's a lot of balloons!</p>
+      <p>With ordinary balloons, you would need at least <strong id="firstAnswer"></strong> in total to lift you.</p>
     </div>
   </section>
 </main>
