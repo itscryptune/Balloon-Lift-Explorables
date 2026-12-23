@@ -1,0 +1,6 @@
+# How many balloons would it take to lift YOU?
+## Devlog 
+
+**Each Quotes below represent the work for one commit.**
+
+> Set up the workspace. Started with a simple page and one stylesheet. Set up Git and used a local HTTP server to check that the page loads.
