@@ -254,7 +254,19 @@ $("doubleSize").onclick = () => setDiameter(56);
 
 let gas = "helium";
 const sellerTried = new Set();
-onEnter.seller = updateSeller;
+let sellerMass = null;
+let sellerDiameter = null;
+
+onEnter.seller = () => {
+  if (mass !== sellerMass || diameter !== sellerDiameter) {
+    sellerTried.clear();
+    gas = "helium";
+    sellerMass = mass;
+    sellerDiameter = diameter;
+  }
+
+  updateSeller();
+};
 
 function updateSeller() {
   const n = needed(mass, diameter);
@@ -309,6 +321,8 @@ function resetStory() {
   doubled = false;
   whyPrediction = null;
   sellerTried.clear();
+  sellerMass = null;
+  sellerDiameter = null;
   resetWhy();
   for (const id of ["invitation", "singleAnswer", "moreAnswer", "sizeAnswer"]) {
     $(id).hidden = true;

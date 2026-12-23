@@ -26,3 +26,5 @@
 > I ran through the whole story with different inputs, including going back and starting over. Stress tested it. Added more tests covering small and large diameters, different masses and gases that cannot lift the rider.
 
 > I created the README.md.
+
+> I fixed two issues I noticed while testing. Changing the weight or balloon size didn't reset the gas comparison, and clearing the balloon count input reset it to 1 instead of keeping the previous value. 
