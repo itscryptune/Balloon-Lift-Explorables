@@ -1,5 +1,5 @@
-import { loadArtwork, drawHello, drawRider, drawWhy, moveRider } from "./draw.js";
-import { gasMass, rubberMass, buoyancy, netLift, liftKg, needed, canRise } from "./physics.js";
+import { loadArtwork, drawHello, drawRider, drawWhy, moveRider, drawSize } from "./draw.js";
+import { gasMass, rubberMass, buoyancy, netLift, liftKg, needed, canRise, volume } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const put = (id, value) => $(id).textContent = value;
@@ -29,7 +29,7 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear", "why", "one", "more"];
+const scenes = ["intro", "fear", "why", "one", "more", "size"];
 let currentScene = "intro";
 const onEnter = {};
 
@@ -92,7 +92,7 @@ onEnter.why = () => drawWhy(whyProgress);
 
 function drawForces(id, gasName, color) {
   const push = buoyancy(28);
-  const weight = (gasMass(28, gasName) + rubberMass()) * 9.80665;
+  const weight = (gasMass(28, gasName) + rubberMass(28)) * 9.80665;
   $(id + "ForceBalloon").src = "assets/balloon-" + color + ".png";
   $(id + "ForceUp").src = "assets/arrow-blue.png";
   $(id + "ForceDown").src = "assets/arrow-gray.png";
@@ -103,8 +103,8 @@ function drawForces(id, gasName, color) {
 
 function explainWhy() {
   put("displacedAir", fmt(gasMass(28, "air") * 1000, 2));
-  put("leftMass", fmt((gasMass(28, "air") + rubberMass()) * 1000, 2));
-  put("rightMass", fmt((gasMass(28, "helium") + rubberMass()) * 1000, 2));
+  put("leftMass", fmt((gasMass(28, "air") + rubberMass(28)) * 1000, 2));
+  put("rightMass", fmt((gasMass(28, "helium") + rubberMass(28)) * 1000, 2));
   put("whyFeedback", whyPrediction === "helium"
     ? "You got it! The red balloon flies." : "It's the red balloon that flies!");
   drawForces("air", "air", "blue");
@@ -215,6 +215,41 @@ $("countUp").onclick = () => setCount(count + countStep(count));
 $("countDown").onclick = () => setCount(count - countStep(Math.max(1, count - 1)));
 $("count").onchange = () => setCount(readNumber("count", 1));
 $("countSlider").oninput = () => setCount(Number($("countSlider").value));
+
+let diameter = 28;
+let doubled = false;
+onEnter.size = () => setDiameter(diameter);
+
+function updateSize() {
+  const original = needed(mass);
+  const n = needed(mass, diameter);
+  put("sizeMass", mass);
+  put("sizeOriginalCount", fmt(original));
+  put("volumeRatio", fmt(volume(diameter) / volume(28), 3));
+  put("originalLift", fmt(netLift(), 2));
+  put("newLift", fmt(netLift(diameter), 2));
+  drawSize(diameter);
+  put("sizeResult", fmt(n) + " balloons.");
+  const difference = original - n;
+  put("sizeBunch", difference > 0 ? "That's " + fmt(difference) + " fewer than before."
+    : difference < 0 ? "That's " + fmt(-difference) + " more than before." : "Same size, same number.");
+  if (diameter === 56) doubled = true;
+  $("sizeAnswer").hidden = !doubled;
+  $("doubleSize").disabled = diameter === 56;
+}
+
+function setDiameter(value) {
+  diameter = clamp(Math.round(value), 14, 56);
+  $("diameter").value = diameter;
+  $("diameterUp").disabled = diameter >= 56;
+  $("diameterDown").disabled = diameter <= 14;
+  updateSize();
+}
+
+$("diameterUp").onclick = () => setDiameter(diameter + 7);
+$("diameterDown").onclick = () => setDiameter(diameter - 7);
+$("diameter").onchange = () => setDiameter(readNumber("diameter", diameter));
+$("doubleSize").onclick = () => setDiameter(56);
 
 
 const openingButtons = $("likeChoices").querySelectorAll("button");

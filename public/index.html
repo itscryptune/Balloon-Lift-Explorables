@@ -127,6 +127,31 @@
     <div id="moreAnswer" hidden>
       <p>That's a lot of balloons!</p>
       <p>With ordinary balloons, you would need at least <strong id="firstAnswer"></strong> in total to lift you.</p>
+      <button class="next" data-next="size">What if we used bigger balloons?</button>
+    </div>
+  </section>
+
+  <section id="size" hidden>
+    <h2>Could we do this with fewer balloons?</h2>
+    <p>For a <strong id="sizeMass"></strong> kg person, we needed <strong id="sizeOriginalCount"></strong> ordinary 28 cm helium balloons. What if each balloon were wider?</p>
+    <canvas id="sizeDrawing" width="650" height="245" role="img" aria-label="A 28 cm balloon next to a balloon with an adjustable diameter"></canvas>
+    <p>Change the diameter of the second balloon to
+      <span class="stepper">
+        <button type="button" id="diameterUp" aria-label="Increase balloon diameter"><span class="up"></span></button>
+        <input id="diameter" class="number" type="number" value="28" min="14" max="56" step="1" aria-label="New balloon diameter in centimetres">
+        <button type="button" id="diameterDown" aria-label="Decrease balloon diameter"><span class="down"></span></button>
+      </span> cm.
+    </p>
+    <button class="choice" id="doubleSize">Try doubling the diameter</button>
+    <p>Volume of the new balloon: <strong class="blue" id="volumeRatio">1</strong>× the original.</p>
+    <p class="note">Spare lift per balloon: <strong id="originalLift"></strong> g → <strong class="blue" id="newLift"></strong> g</p>
+    <p class="small">Volume = 4πr³/3, where r is half the diameter.<br>Lift capacity = mass of displaced air − mass of helium − mass of rubber.</p>
+    <p>Now, to lift the same person, we'd need...</p>
+    <p class="result" id="sizeResult" aria-live="polite"></p>
+    <p class="note" id="sizeBunch"></p>
+    <div id="sizeAnswer" hidden>
+      <p>Did you expect that? Doubling the diameter doubles the radius of the balloon. Since the volume of a sphere is 4πr³/3, its volume becomes 2³ = 8 times as large!</p>
+      <p>It displaces eight times as much air. For a larger balloon made with the same mass of rubber per unit area, the rubber mass scales with surface area: four times as much. So the usable lift is not exactly eight times as much.</p>
     </div>
   </section>
 </main>

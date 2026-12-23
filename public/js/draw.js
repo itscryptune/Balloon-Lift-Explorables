@@ -199,3 +199,15 @@ export function moveRider(id, count, rises) {
   }
   animations.set(id, { height: start, frame: requestAnimationFrame(frame) });
 }
+
+export function drawSize(diameter) {
+  const context = canvas("sizeDrawing");
+  const first = balloonPoint(170, 114, 55, blue);
+  const second = balloonPoint(480, 114, 55 * diameter / 28, red);
+  for (const b of [first, second]) {
+    balloon(context, b);
+    string(context, b.knotX, b.knotY, b.knotX + 3, Math.min(208, b.knotY + 18), b.color);
+  }
+  label(context, 170, 233, "28 cm", 18, blue);
+  label(context, 480, 233, diameter + " cm", 18, red);
+}

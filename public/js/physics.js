@@ -11,8 +11,8 @@ export function volume(diameter) {
   return 4 * Math.PI * radius ** 3 / 3;
 }
 
-export function rubberMass() {
-  return 0.003;
+export function rubberMass(diameter = 28) {
+  return 0.003 * (diameter / 28) ** 2;
 }
 
 export function gasMass(diameter, gas) {
@@ -23,20 +23,20 @@ export function buoyancy(diameter) {
   return gasMass(diameter, "air") * gravity;
 }
 
-export function liftKg(gas = "helium") {
-  const diameter = 28;
-  const weight = (gasMass(diameter, gas) + rubberMass()) * gravity;
+export function liftKg(diameter = 28, gas = "helium") {
+  const weight = (gasMass(diameter, gas) + rubberMass(diameter)) * gravity;
   return (buoyancy(diameter) - weight) / gravity;
 }
 
-export function netLift(gas = "helium") {
-  return liftKg(gas) * 1000;
+export function netLift(diameter = 28, gas = "helium") {
+  return liftKg(diameter, gas) * 1000;
 }
 
-export function needed(mass) {
-  return Math.floor(mass / liftKg()) + 1;
+export function needed(mass, diameter = 28, gas = "helium") {
+  const lift = liftKg(diameter, gas);
+  return lift > 0 ? Math.floor(mass / lift) + 1 : Infinity;
 }
 
-export function canRise(count, mass) {
-  return count * liftKg() > mass;
+export function canRise(count, mass, diameter = 28, gas = "helium") {
+  return count * liftKg(diameter, gas) > mass;
 }
