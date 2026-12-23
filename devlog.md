@@ -4,3 +4,5 @@
 **Each Quotes below represent the work for one commit.**
 
 > Set up the workspace. Started with a simple page and one stylesheet. Set up Git and used a local HTTP server to check that the page loads.
+
+> I added the two balloon drawings as separate image files. Drew three balloons on canvas with curved strings, and checked the strings meet at one point.
