@@ -203,6 +203,13 @@ export function moveRider(id, count, rises, options = {}) {
   animations.set(id, { height: start, frame: requestAnimationFrame(frame) });
 }
 
+export function stopAnimations() {
+  for (const animation of animations.values()) {
+    if (animation.frame) cancelAnimationFrame(animation.frame);
+  }
+  animations.clear();
+}
+
 export function drawSize(diameter) {
   const context = canvas("sizeDrawing");
   const first = balloonPoint(170, 114, 55, blue);

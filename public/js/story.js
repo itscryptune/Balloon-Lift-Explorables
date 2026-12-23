@@ -1,4 +1,4 @@
-import { loadArtwork, drawHello, drawRider, drawWhy, moveRider, drawSize } from "./draw.js";
+import { loadArtwork, drawHello, drawRider, drawWhy, moveRider, stopAnimations, drawSize } from "./draw.js";
 import { gasMass, rubberMass, buoyancy, netLift, liftKg, needed, canRise, volume } from "./physics.js";
 
 const $ = id => document.getElementById(id);
@@ -29,7 +29,7 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear", "why", "one", "more", "size", "seller"];
+const scenes = ["intro", "fear", "why", "one", "more", "size", "seller", "end"];
 let currentScene = "intro";
 const onEnter = {};
 
@@ -276,6 +276,7 @@ function updateSeller() {
   put("sellerHint", sellerTried.size === 3
     ? "Note to self: beware of suspicious balloon sellers."
     : sellerTried.size + " of 3 gases tried.");
+  $("sellerNext").disabled = sellerTried.size < 3;
   moveRider("sellerDrawing", n, rises, {
     heavy: gas === "co2",
     diameter,
@@ -288,6 +289,50 @@ listenChoices("gasChoices", "gas", value => {
   gas = value;
   updateSeller();
 });
+
+onEnter.end = () => {
+  put("finalMass", mass);
+  put("finalCount", fmt(needed(mass)));
+  put("finalSizeComparison", diameter === 28 ? ""
+    : "With " + diameter + " cm helium balloons, that number changes to " + fmt(needed(mass, diameter)) + ".");
+  moveRider("endDrawing", needed(mass), true);
+};
+
+function resetStory() {
+  stopAnimations();
+  mass = 60;
+  count = 1;
+  diameter = 28;
+  liked = null;
+  fear = null;
+  gas = "helium";
+  doubled = false;
+  whyPrediction = null;
+  sellerTried.clear();
+  resetWhy();
+  for (const id of ["invitation", "singleAnswer", "moreAnswer", "sizeAnswer"]) {
+    $(id).hidden = true;
+  }
+  for (const group of ["likeChoices", "fearChoices", "whyChoices", "gasChoices"]) {
+    $(group).querySelectorAll("button").forEach(button => button.removeAttribute("aria-pressed"));
+  }
+  setMass(60);
+  $("count").value = count;
+  $("countSlider").value = count;
+  $("countUp").disabled = false;
+  $("countDown").disabled = true;
+  $("diameter").value = diameter;
+  $("diameterUp").disabled = false;
+  $("diameterDown").disabled = false;
+  $("doubleSize").disabled = false;
+  $("sizeNext").disabled = true;
+  $("sellerNext").disabled = true;
+  $("end").querySelector("details").open = false;
+  show("intro");
+  drawHello();
+}
+
+$("restart").onclick = resetStory;
 
 
 const openingButtons = $("likeChoices").querySelectorAll("button");

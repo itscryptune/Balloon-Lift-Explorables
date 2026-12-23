@@ -170,6 +170,27 @@
     <p id="sellerResult" class="result" aria-live="polite"></p>
     <p id="sellerFeedback" class="note"></p>
     <p id="sellerHint" class="small">Try all three gases.</p>
+    <button class="next" id="sellerNext" data-next="end" disabled>So, should you be worried?</button>
+  </section>
+
+  <section id="end" hidden>
+    <h2>So, how many balloons would it take?</h2>
+    <p>For a <strong id="finalMass"></strong> kg person, our original 28 cm helium balloons would need...</p>
+    <p id="finalCount" class="answer"></p>
+    <p>balloons!</p>
+    <canvas id="endDrawing" width="650" height="360" role="img" aria-label="A large illustrative bunch carrying the virtual stick figure"></canvas>
+    <p id="finalSizeComparison"></p>
+    <p>So don't worry. One ordinary party balloon isn't taking you anywhere anytime soon.</p>
+    <p class="small"><strong>Warning:</strong> This was a thought experiment, not a real flight plan. Never try to lift someone using balloons.</p>
+    <button class="next" id="restart">Try again</button>
+    <details>
+      <summary>Where do the numbers come from?</summary>
+      <p>Assumptions: spherical balloons, dry air at about 20°C and 1 atmosphere, a 3 g rubber skin for a 28 cm balloon, and no additional equipment. Larger balloons are assumed to have the same rubber mass per unit area. Real balloon shapes, rubber mass and conditions vary.</p>
+      <p>Radius in metres: r = diameter in cm ÷ 200.<br>Volume: V = 4πr³/3.<br>Buoyant force: Fᵦ = ρ<sub>air</sub>Vg.<br>Net upward force: F = (ρ<sub>air</sub> − ρ<sub>gas</sub>)Vg − m<sub>rubber</sub>g.</p>
+      <p>Divide the net force by g to obtain the extra mass a balloon can support. Densities in kg/m³: air 1.205, helium 0.167, hydrogen 0.0838, carbon dioxide 1.842. Rubber mass in kg: 0.003 × (d/28)², with d in cm.</p>
+      <p>To rise, the total balloon lift must strictly exceed the person's mass. The minimum whole balloon count is floor(person's mass ÷ spare lift per balloon) + 1, as long as spare lift is positive. Exact equality is neutral buoyancy, not upward acceleration. Numbers are theoretical, not a flight plan.</p>
+      <p><a href="https://ntrs.nasa.gov/api/citations/20240004989/downloads/50th%20Anniversary%20Ed%20Scientific%20Ballooning%20Handbook.pdf">NASA Scientific Ballooning Handbook</a> · <a href="https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle">Archimedes’ principle (OpenStax)</a> · <a href="https://stacks.cdc.gov/view/cdc/198667/cdc_198667_DS1.pdf#page=5">Gas properties, Table 4–1</a> · <a href="https://www.energy.gov/documents/fcm01r0pdf">Hydrogen density (U.S. Department of Energy)</a> · <a href="https://www.energy.gov/cmei/fuels/safe-use-hydrogen">Hydrogen safety (U.S. Department of Energy)</a></p>
+    </details>
   </section>
 </main>
 </body>
