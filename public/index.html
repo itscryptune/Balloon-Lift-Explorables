@@ -31,6 +31,57 @@
     </div>
     <div id="invitation" hidden>
       <p id="fearReply"></p>
+      <p>Well, let's find out if that's even possible.</p>
+      <button class="next" data-next="why">Let's find out</button>
+    </div>
+  </section>
+
+  <section id="why" hidden>
+    <h2>Why do some balloons fly away?</h2>
+    <p>Two balloons, both 28 cm across. One has ordinary air inside and the other has helium.</p>
+    <canvas id="whyDrawing" width="650" height="305" role="img" aria-label="A blue air balloon and a red helium balloon at the same height"></canvas>
+    <p>Which balloon do you think will fly?</p>
+    <div id="whyChoices">
+      <button class="choice" data-why="air">Blue (air)</button>
+      <button class="choice" data-why="helium">Red (helium)</button>
+      <button class="choice" data-why="both">Both</button>
+      <button class="choice" data-why="neither">Neither</button>
+    </div>
+    <button class="choice" id="releaseBalloons" disabled>Let go!</button>
+    <div id="whyExplanation" hidden>
+      <p id="whyFeedback" class="result" aria-live="polite"></p>
+      <p>Both balloons push aside the same amount of air: <strong id="displacedAir"></strong> g. The surrounding air pushes up on them with the same force.</p>
+      <p>Now compare the combined mass of the gas and rubber.</p>
+      <p class="note">Blue: <strong id="leftMass"></strong> g &nbsp; · &nbsp; Red: <strong id="rightMass"></strong> g</p>
+      <div class="force-diagrams">
+        <figure>
+          <figcaption style="color:#2871b3">Air balloon</figcaption>
+          <div class="force-illustration">
+            <img id="airForceBalloon" class="force-balloon" alt="Hand-drawn air balloon">
+            <div class="force-stack">
+              <span class="force-label upward">Air pushes up</span>
+              <img id="airForceUp" class="force-arrow force-up-arrow" alt="Upward force">
+              <img id="airForceDown" class="force-arrow force-down-arrow" alt="Downward force">
+              <span class="force-label downward">Gravity pulls down</span>
+            </div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption style="color:#d63e34">Helium balloon</figcaption>
+          <div class="force-illustration">
+            <img id="heliumForceBalloon" class="force-balloon" alt="Hand-drawn helium balloon">
+            <div class="force-stack">
+              <span class="force-label upward">Air pushes up</span>
+              <img id="heliumForceUp" class="force-arrow force-up-arrow" alt="Upward force">
+              <img id="heliumForceDown" class="force-arrow force-down-arrow" alt="Downward force">
+              <span class="force-label downward">Gravity pulls down</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <p>Look at the arrows. The longer arrow shows the stronger force.</p>
+      <p>The red balloon is lighter than the air it displaces, so it goes up. The blue balloon is heavier than the air it displaces, so it falls.</p>
+      <p>That extra upward lift is what we can use to carry something.</p>
     </div>
   </section>
 </main>

@@ -11,6 +11,7 @@ body {
 
 main { max-width: 790px; margin: auto; padding: 42px 20px 75px; }
 h1 { font-size: clamp(34px, 6vw, 47px); line-height: 1.16; margin: 0 0 44px; }
+h2 { font-size: clamp(27px, 4.5vw, 36px); line-height: 1.25; margin: 0 0 23px; }
 p { margin: 19px 0; }
 section { padding: 0 0 18px; }
 #storyBack {
@@ -32,7 +33,7 @@ section { padding: 0 0 18px; }
 button { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible { outline: 3px solid #d91c68; outline-offset: 4px; }
-.choice {
+.choice, .next {
   border: 1px solid #a7a7a7;
   background: white;
   color: #171717;
@@ -42,9 +43,34 @@ button:focus-visible { outline: 3px solid #d91c68; outline-offset: 4px; }
   font-size: 19px;
   line-height: 1.3;
 }
-.choice:hover { background: #f3f3f3; }
+.choice:hover, .next:hover { background: #f3f3f3; }
 .choice[aria-pressed="true"] { color: #246fb3; border: 2px solid #246fb3; padding: 8px 16px; }
+.next { border-color: #333; font-weight: bold; margin-top: 16px; }
+.note { font-size: 20px; }
+.result { font-size: clamp(26px, 4.3vw, 36px); font-weight: bold; line-height: 1.3; }
 canvas { width: 100%; height: auto; max-width: 650px; display: block; margin: 8px auto 18px; }
+.force-diagrams {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px; max-width: 590px; margin: 22px auto 12px;
+}
+.force-diagrams figure { margin: 0; }
+.force-diagrams figcaption { font-size: 20px; font-weight: bold; }
+.force-illustration {
+  position: relative; width: min(270px, 100%); height: 225px; margin: 0 auto;
+}
+.force-balloon {
+  position: absolute; left: 30px; top: 50px; width: 72px; height: auto;
+}
+.force-stack {
+  position: absolute; left: 108px; right: 0; top: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.force-label { font-size: 16px; line-height: 1.3; white-space: nowrap; }
+.force-label.upward { color: #2871b3; }
+.force-label.downward { color: #444; }
+.force-arrow { display: block; width: 21px; object-fit: fill; }
+.force-up-arrow { height: 68px; }
+.force-down-arrow { transform: rotate(180deg); }
 [hidden] { display: none !important; }
 
 @media (max-width: 520px) {
@@ -53,7 +79,10 @@ canvas { width: 100%; height: auto; max-width: 650px; display: block; margin: 8p
   h1 { margin-bottom: 32px; }
   section { padding-top: 0; }
   #storyBack { margin-bottom: 20px; }
-  .choice { font-size: 17px; }
+  .choice, .next { font-size: 17px; }
+  .note { font-size: 18px; }
+  .force-diagrams { grid-template-columns: 1fr; gap: 18px; }
+  .force-diagrams figcaption { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,11 @@
-import { loadArtwork, drawHello, drawRider } from "./draw.js";
+import { loadArtwork, drawHello, drawRider, drawWhy } from "./draw.js";
+import { gasMass, rubberMass, buoyancy } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const put = (id, value) => $(id).textContent = value;
+const fmt = (value, digits = 0) => value.toLocaleString("en-US", {
+  maximumFractionDigits: digits
+});
 
 function select(group, key, value) {
   $(group).querySelectorAll("button").forEach(button => {
@@ -19,12 +23,13 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear"];
+const scenes = ["intro", "fear", "why"];
 let currentScene = "intro";
 const onEnter = {};
 
 function show(id) {
   if (!scenes.includes(id) || id === currentScene) return;
+  if (currentScene === "why" && whyFrame !== null) resetWhy();
   const backwards = scenes.indexOf(id) < scenes.indexOf(currentScene);
   for (const name of scenes) {
     $(name).hidden = name !== id;
@@ -44,6 +49,11 @@ $("storyBack").onclick = () => {
   const previous = scenes[scenes.indexOf(currentScene) - 1];
   if (previous) show(previous);
 };
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-next]");
+  if (button && !button.disabled) show(button.dataset.next);
+});
 
 let liked = null;
 let fear = null;
@@ -68,6 +78,75 @@ listenChoices("fearChoices", "fear", value => {
     : "It's a funny thing to imagine, isn't it?");
   $("invitation").hidden = false;
 });
+
+let whyPrediction = null;
+let whyProgress = 0;
+let whyFrame = null;
+onEnter.why = () => drawWhy(whyProgress);
+
+function drawForces(id, gasName, color) {
+  const push = buoyancy(28);
+  const weight = (gasMass(28, gasName) + rubberMass()) * 9.80665;
+  $(id + "ForceBalloon").src = "assets/balloon-" + color + ".png";
+  $(id + "ForceUp").src = "assets/arrow-blue.png";
+  $(id + "ForceDown").src = "assets/arrow-gray.png";
+  $(id + "ForceDown").style.height = 68 * weight / push + "px";
+  $(id + "ForceUp").alt = "Upward force: " + fmt(push, 3) + " newtons";
+  $(id + "ForceDown").alt = "Downward force: " + fmt(weight, 3) + " newtons";
+}
+
+function explainWhy() {
+  put("displacedAir", fmt(gasMass(28, "air") * 1000, 2));
+  put("leftMass", fmt((gasMass(28, "air") + rubberMass()) * 1000, 2));
+  put("rightMass", fmt((gasMass(28, "helium") + rubberMass()) * 1000, 2));
+  put("whyFeedback", whyPrediction === "helium"
+    ? "You got it! The red balloon flies." : "It's the red balloon that flies!");
+  drawForces("air", "air", "blue");
+  drawForces("helium", "helium", "red");
+  $("whyExplanation").hidden = false;
+  $("releaseBalloons").textContent = "Let go again";
+  $("releaseBalloons").disabled = false;
+}
+
+function resetWhy() {
+  if (whyFrame !== null) cancelAnimationFrame(whyFrame);
+  whyFrame = null;
+  whyProgress = 0;
+  $("whyExplanation").hidden = true;
+  $("releaseBalloons").textContent = "Let go!";
+  $("releaseBalloons").disabled = whyPrediction === null;
+  drawWhy(0);
+}
+
+listenChoices("whyChoices", "why", value => {
+  whyPrediction = value;
+  resetWhy();
+});
+
+$("releaseBalloons").onclick = () => {
+  if (!whyPrediction) return;
+  resetWhy();
+  $("releaseBalloons").disabled = true;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    whyProgress = 1;
+    drawWhy(1);
+    explainWhy();
+    return;
+  }
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - start) / 850);
+    whyProgress = t * t * (3 - 2 * t);
+    drawWhy(whyProgress);
+    if (t < 1) {
+      whyFrame = requestAnimationFrame(frame);
+    } else {
+      whyFrame = null;
+      explainWhy();
+    }
+  }
+  whyFrame = requestAnimationFrame(frame);
+};
 
 
 const openingButtons = $("likeChoices").querySelectorAll("button");

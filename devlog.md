@@ -10,3 +10,5 @@
 > I added the opening choices, different replies and a back button. Drew the stick figure with balloons and checked both replies.
 
 > I kept the calculations in a separate JavaScript module. Checked the units, balloon volume, lift, and the minimum number of balloons with Node's test runner. Used AI to learn and understand the topic and related calculations.
+
+> I added the prediction experiment. Both balloons start at the same height, air one falls and helium one rises. Added the two force arrows so it is easier to see why.

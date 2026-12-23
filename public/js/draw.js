@@ -123,3 +123,39 @@ export function drawRider(id, count, height = 0) {
   points.forEach(b => balloon(context, b));
   context.drawImage(person, personX - personWidth / 2, top, personWidth, personHeight);
 }
+
+function label(context, x, y, text, size, color) {
+  context.font = size + "px Arial";
+  context.textAlign = "center";
+  context.fillStyle = color;
+  context.fillText(text, x, y);
+}
+
+export function drawWhy(progress) {
+  const context = canvas("whyDrawing");
+  const ground = 270;
+  const width = 66;
+  const half = width * 186 / 123 / 2;
+  line(context, 65, ground, 585, ground, "#aaa");
+  const leftY = 137 + (ground - half - 137) * progress;
+  const rightY = 137 + (half + 9 - 137) * progress;
+
+  if (progress === 0) {
+    context.save();
+    context.setLineDash([4, 5]);
+    line(context, 110, 137, 540, 137, "#c9c9c9", 1);
+    context.restore();
+  }
+  const pair = [balloonPoint(190, leftY, width, blue), balloonPoint(460, rightY, width, red)];
+  for (const b of pair) {
+    if (b.knotY < ground - 2) {
+      string(context, b.knotX, b.knotY, b.knotX - 5, Math.min(ground, b.knotY + 35), b.color);
+    }
+    balloon(context, b);
+  }
+  label(context, 190, 294, "Air", 19, blue);
+  label(context, 460, 294, "Helium", 19, red);
+  document.getElementById("whyDrawing").setAttribute("aria-label",
+    progress === 0 ? "Two balloons at the same height: blue contains air, red contains helium."
+      : "The blue air balloon falls and the red helium balloon rises.");
+}
