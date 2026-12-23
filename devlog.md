@@ -8,3 +8,5 @@
 > I added the two balloon drawings as separate image files. Drew three balloons on canvas with curved strings, and checked the strings meet at one point.
 
 > I added the opening choices, different replies and a back button. Drew the stick figure with balloons and checked both replies.
+
+> I kept the calculations in a separate JavaScript module. Checked the units, balloon volume, lift, and the minimum number of balloons with Node's test runner. Used AI to learn and understand the topic and related calculations.
