@@ -104,11 +104,11 @@ export function drawRider(id, count, height = 0) {
   const personHeight = 112;
   const personX = element.width / 2;
   const top = ground - personHeight - height;
-  const person = art["person-sad"];
+  const person = art[height <= 5 ? "person-happy" : "person-sad"];
   const personWidth = personHeight * person.naturalWidth / person.naturalHeight;
   const handX = personX + personWidth / 2 - 1;
   const handY = top + personHeight * 0.27;
-  const width = 26;
+  const width = count === 1 ? 48 : 26;
   const balloonHeight = width * 186 / 123;
   const points = [];
 

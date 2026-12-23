@@ -1,11 +1,17 @@
 import { loadArtwork, drawHello, drawRider, drawWhy } from "./draw.js";
-import { gasMass, rubberMass, buoyancy } from "./physics.js";
+import { gasMass, rubberMass, buoyancy, netLift } from "./physics.js";
 
 const $ = id => document.getElementById(id);
 const put = (id, value) => $(id).textContent = value;
 const fmt = (value, digits = 0) => value.toLocaleString("en-US", {
   maximumFractionDigits: digits
 });
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+function readNumber(id, fallback) {
+  const value = $(id).value;
+  return value === "" || !Number.isFinite(Number(value)) ? fallback : Number(value);
+}
 
 function select(group, key, value) {
   $(group).querySelectorAll("button").forEach(button => {
@@ -23,7 +29,7 @@ function listenChoices(group, key, callback) {
   });
 }
 
-const scenes = ["intro", "fear", "why"];
+const scenes = ["intro", "fear", "why", "one"];
 let currentScene = "intro";
 const onEnter = {};
 
@@ -148,11 +154,33 @@ $("releaseBalloons").onclick = () => {
   whyFrame = requestAnimationFrame(frame);
 };
 
+let mass = 60;
+onEnter.one = () => drawRider("singleDrawing", 1);
+
+function setMass(value) {
+  const next = clamp(Math.round(value), 1, 150);
+  mass = next;
+  $("mass").value = mass;
+  $("massUp").disabled = mass >= 150;
+  $("massDown").disabled = mass <= 1;
+}
+
+$("massUp").onclick = () => setMass(mass + 5);
+$("massDown").onclick = () => setMass(mass - 5);
+$("mass").onchange = () => setMass(readNumber("mass", mass));
+
+$("singleTest").onclick = () => {
+  setMass(readNumber("mass", mass));
+  drawRider("singleDrawing", 1);
+  put("oneLift", fmt(netLift(), 2));
+  $("singleAnswer").hidden = false;
+};
+
 
 const openingButtons = $("likeChoices").querySelectorAll("button");
 openingButtons.forEach(button => button.disabled = true);
 try {
-  await loadArtwork(["balloon-blue", "balloon-red", "person-sad"]);
+  await loadArtwork(["balloon-blue", "balloon-red", "person-happy", "person-sad"]);
   drawHello();
   openingButtons.forEach(button => button.disabled = false);
 } catch (error) {

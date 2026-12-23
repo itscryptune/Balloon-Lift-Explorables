@@ -12,3 +12,5 @@
 > I kept the calculations in a separate JavaScript module. Checked the units, balloon volume, lift, and the minimum number of balloons with Node's test runner. Used AI to learn and understand the topic and related calculations.
 
 > I added the prediction experiment. Both balloons start at the same height, air one falls and helium one rises. Added the two force arrows so it is easier to see why.
+
+> I added the weight input and the single balloon experiment. Added the smiling stick figure and checked the lower and upper limits and that typing a weight and using the arrows both work.
