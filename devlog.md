@@ -22,3 +22,5 @@
 > I added the gas choice. Hydrogen lifts the figure higher in the illustration, carbon dioxide brings it down, and helium lifts it. Tried the three choices and checked the warning.
 
 > I added the final calculation and Try again. Checked that starting over clears the previous weight, prediction, balloon count, size and gas choices.
+
+> I ran through the whole story with different inputs, including going back and starting over. Stress tested it. Added more tests covering small and large diameters, different masses and gases that cannot lift the rider.

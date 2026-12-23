@@ -35,3 +35,22 @@ test("hydrogen lifts more, carbon dioxide cannot lift a person", () => {
   assert.equal(canRise(660, 55, 56, "hydrogen"), true);
   assert.equal(canRise(660, 55, 56, "co2"), false);
 });
+
+test("minimum count is enough, but one less is not", () => {
+  for (const mass of [1, 55, 150]) {
+    for (const diameter of [14, 28, 56]) {
+      for (const gas of ["helium", "hydrogen"]) {
+        const count = needed(mass, diameter, gas);
+        assert.equal(canRise(count - 1, mass, diameter, gas), false);
+        assert.equal(canRise(count, mass, diameter, gas), true);
+      }
+    }
+  }
+});
+
+test("a non-lifting gas has no finite minimum count", () => {
+  for (const gas of ["air", "co2"]) {
+    assert.equal(needed(55, 28, gas), Infinity);
+    assert.equal(canRise(25000, 55, 28, gas), false);
+  }
+});
